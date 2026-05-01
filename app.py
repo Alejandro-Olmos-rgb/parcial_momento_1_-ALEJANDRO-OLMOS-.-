@@ -29,13 +29,30 @@ def menu_Principal():
             print("El dato ingresado es incorrecto, intente nuevamente")
 
 def registrar_empleado():
-        clave = input("Ingrese la clave que es: --nombre--\n").lower()
-        valor = input("Ingrese el Nombre del empleado: (Primer nombre y apellido)\n").lower()
-        d1[clave] = valor
-        clave_2 = input("Ingrese la clave que es: --salario--\n")
-        valor_2 = int(input("Ingrese el salario del Trabajador: (Sin puntos ni comas) \n"))
-        d1[clave_2] = valor_2
-
+    while(True):
+        try:
+            print("-----MENU DE REGISTRO-----\n")
+            opc = int(input("Opcion 1: REALIZAR REGISTRO NUEVO\n" \
+            "Opcion 2: IR AL MENU PRINCIPAL\n"))
+        except ValueError:
+            print("ERROR, DATO INGRESADO INCORRECTO REINTENTE NUEVAMENTE\n")
+            
+        if opc == 1:
+            while(True):
+                try:
+                    print("---BIENVENIDO---\n")
+                    clave = input("Ingrese la clave que es: -- nombre --\n").lower()
+                    valor = input("Ingrese el Nombre del empleado: (Primer nombre y apellido)\n").lower()
+                    d1[clave] = valor
+                    clave_2 = input("Ingrese la clave que es: -- salario --\n")
+                    valor_2 = int(input("Ingrese el salario del Trabajador: (Sin puntos ni comas) \n"))
+                    d1[clave_2] = valor_2
+                    registrar_empleado()
+                except ValueError:
+                    print("ERROR, DATO INGRESADO INCORRECTO, REINTENTE NUEVAMENTE")
+        elif opc == 2:
+            menu_Principal()
+                    
 
 if __name__ == "__main__":
     menu_Principal()
