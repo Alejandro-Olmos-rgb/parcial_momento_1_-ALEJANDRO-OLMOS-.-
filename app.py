@@ -18,7 +18,7 @@ def menu_Principal():
             elif opcion == 1:
                  registrar_empleado()
             elif opcion == 2:
-                pass
+                calcular_nomina()
             elif opcion == 3:
                 print(d1)
             elif opcion > 4:
@@ -49,7 +49,13 @@ def registrar_empleado():
                 print("ERROR, DATO INGRESADO INCORRECTO, REINTENTE NUEVAMENTE")
         elif opc == 2:
             menu_Principal()
-                    
+
+def calcular_nomina():
+    nombre_Empleado = d1.get("nombre")
+    print(nombre_Empleado)
+    nomina = d1.get("salario")
+
+
 
 if __name__ == "__main__":
     menu_Principal()
