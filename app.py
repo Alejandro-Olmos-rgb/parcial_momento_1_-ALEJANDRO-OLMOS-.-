@@ -27,35 +27,73 @@ def menu_Principal():
             print("El dato ingresado es incorrecto, intente nuevamente")
 
 def registrar_empleado():
-    while(True):
+    while True:
         try:
             print("-----MENU DE REGISTRO-----\n")
-            opc = int(input("Opcion 1: REALIZAR REGISTRO NUEVO\n" \
-            "Opcion 2: IR AL MENU PRINCIPAL\n"))
-        except ValueError:
-            print("ERROR, DATO INGRESADO INCORRECTO REINTENTE NUEVAMENTE\n")
-            
-        if opc == 1:
-            try:
+            opc = int(input(
+                "1. REALIZAR REGISTRO NUEVO\n"
+                "2. IR AL MENU PRINCIPAL\n"
+            ))
+
+            if opc == 1:
                 print("---BIENVENIDO---\n")
-                clave = input("Ingrese la clave que es: -- nombre --\n").lower()
-                valor = input("Ingrese el Nombre del empleado: (Primer nombre y apellido)\n").lower()
-                d1[clave] = valor
-                clave_2 = input("Ingrese la clave que es: -- salario --\n")
-                valor_2 = int(input("Ingrese el salario del Trabajador: (Sin puntos ni comas) \n"))
-                d1[clave_2] = valor_2
-                registrar_empleado()
-            except ValueError:
-                print("ERROR, DATO INGRESADO INCORRECTO, REINTENTE NUEVAMENTE")
-        elif opc == 2:
-            menu_Principal()
+
+                nombre = input("Ingrese el nombre del empleado: ").lower()
+                salario = int(input("Ingrese el salario del trabajador: "))
+
+                d1[nombre] = salario
+
+            elif opc == 2:
+                break
+
+            else:
+                print("Opción inválida")
+
+        except ValueError:
+            print("ERROR, DATO INGRESADO INCORRECTO\n")
 
 def calcular_nomina():
-    nombre_Empleado = d1.get("nombre")
-    print(nombre_Empleado)
-    nomina = d1.get("salario")
 
+    Aux_Transporte = 160000
+    descuento = 0.08
+
+    print("-----CALCULO DE NOMINA-----\n")
+
+    if not d1:
+        print("No hay empleados registrados")
+        return
+
+    for nombre_Empleado, nomina in d1.items():
+
+        print(f"\nEMPLEADO: {nombre_Empleado}")
+        print(f"Salario base: ${nomina}")
+
+        descuentoSalud = nomina * descuento
+
+        if nomina >= 2600000:
+            total = nomina - descuentoSalud
+
+            print("NO cuenta con auxilio de transporte")
+            print(f"Descuento (8%): ${descuentoSalud}")
+            print(f"Salario final: ${total}")
+
+        else:
+            transporte = nomina + Aux_Transporte
+            total = transporte - descuentoSalud
+
+            print("SI cuenta con auxilio de transporte")
+            print(f"Auxilio: ${Aux_Transporte}")
+            print(f"Salario con auxilio: ${transporte}")
+            print(f"Descuento (8%): ${descuentoSalud}")
+            print(f"Salario final: ${total}")
+
+    print("\n----FIN DEL CALCULO----")
+    
 
 
 if __name__ == "__main__":
-    menu_Principal()
+    try:
+        menu_Principal()
+    except KeyboardInterrupt:
+        print("PROGRAMA FINALIZADO POR EL USUARIO.\n" \
+        "NOS VEMOS PRONTO")
